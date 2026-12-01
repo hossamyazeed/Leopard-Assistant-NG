@@ -13,7 +13,19 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 REGISTRY = ROOT / "app/src/main/resources/vehicle_commands.json"
 OUT = ROOT / "docs/byd-internals/vehicle-commands.md"
 
-DEVICES = {1000: "Ac", 1001: "Bodywork", 1002: "Audio", 1004: "Light", 1023: "Setting", 1010: "Security"}
+DEVICES = {
+    1000: "Ac", 1001: "Bodywork", 1002: "Audio", 1004: "Light", 1023: "Setting", 1010: "Security",
+    1009: "Charging", 1049: "Special",
+}
+
+# Entries added in 1.4.0 that have not been exercised on a vehicle yet. Their accepted values are a best
+# guess (the encodings are not recorded anywhere), so nothing here may say "confirmed". Remove an id from
+# this set once the on-car pass has shown its values.
+UNVERIFIED = {
+    "charging.flap", "charging.portLock", "trunk.height", "wiper.front", "wiper.frontClean", "wiper.rearClean",
+    "ac.extremeCool", "ac.extremeHeat", "ac.cleanAir", "cabin.frontReading", "cabin.middleReading", "cabin.rearReading",
+    "lights.frontFog", "lights.rearFog", "lights.auto", "lights.lockWelcome", "lights.unlockWelcome", "hud",
+}
 
 # What has been confirmed on a real vehicle. Anything not listed here and without a state id to read back
 # is "accepted by the HAL only".
@@ -123,6 +135,11 @@ def state(c):
 
 def status(c):
     inv = c["invocation"]
+    if c["id"] in UNVERIFIED:
+        return ("Not exercised on a vehicle yet; the accepted values are a best guess. "
+                + ("The read-back is wired and will refuse a value the car does not take." if c.get("stateFeatureId")
+                   or inv["type"] in ("acBinderProperty", "binderCommand", "streamVolume")
+                   else "There is no read-back."))
     if c["id"] in NOTES:
         text = NOTES[c["id"]]
     elif inv["type"] in ("acBinderProperty", "binderCommand", "streamVolume") or c.get("stateFeatureId"):

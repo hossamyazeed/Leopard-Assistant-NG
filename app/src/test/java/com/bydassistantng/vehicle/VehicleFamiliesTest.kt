@@ -16,11 +16,11 @@ class VehicleFamiliesTest {
         (VehicleCommandRegistry.resolve(function, setting, carLink) as CommandLookup.Found).command
 
     @Test
-    fun theRegistryIsOfferedAsFourteenFamilies() {
+    fun theRegistryIsOfferedAsEighteenFamilies() {
         assertEquals(
             listOf(
                 "ac", "window", "sunroof", "sunshade", "audio", "trunk", "screen", "mirrors", "ambient", "fridge",
-                "seat", "steeringWheel", "dashcam", "cabin",
+                "seat", "steeringWheel", "dashcam", "cabin", "charging", "wiper", "lights", "hud",
             ).sorted(),
             VehicleCommandRegistry.functionNames().sorted(),
         )
@@ -60,7 +60,8 @@ class VehicleFamiliesTest {
 
     @Test
     fun aFamilyWithOneSettingNeedsNone() {
-        for (name in listOf("trunk", "screen", "steeringWheel", "cabin")) {
+        // Trunk gained a height setting and cabin its reading lights, so neither is one-setting any more.
+        for (name in listOf("screen", "steeringWheel", "hud")) {
             val declaration = VehicleCommandRegistry.functionDeclarations().first { it.name == name }
             assertEquals("$name has only a value", setOf("value"), declaration.parameters?.properties?.keys)
             assertEquals(listOf("value"), declaration.parameters?.required)
@@ -117,7 +118,7 @@ class VehicleFamiliesTest {
     @Test
     fun aFamilyWithOneSettingResolvesWithoutTheLinkToo() {
         // Not offered then, but a call that arrives anyway reaches the dispatcher's gate (which stubs it), not an error.
-        for (name in listOf("trunk", "screen", "steeringWheel", "cabin")) {
+        for (name in listOf("screen", "steeringWheel", "hud")) {
             assertEquals(name, found(name, null, carLink = false).family)
         }
     }

@@ -96,7 +96,10 @@ class VehicleCommandResolutionTest {
     fun theControlsThatUseNoFeatureNumbersOfTheCarsTableAreNeverTouched() {
         val here = on(emptyMap())
 
-        for (id in everything.known.filter { it.id.startsWith("ac.") || it.id.startsWith("dashcam.") || it.id == "audio.volume" || it.id == "screen.rotation" }.map { it.id }) {
+        // Whatever the id, a command that names no feature number of the car's table must come through untouched
+        // (the A/C service commands, the dashcam, the volume and the screen rotation — but not the newer A/C
+        // presets, which are plain feature controls like any other).
+        for (id in everything.known.filter { FeatureNameCheck.numbersUsedBy(it).isEmpty() }.map { it.id }) {
             assertEquals(command(id), here.command(id))
         }
     }

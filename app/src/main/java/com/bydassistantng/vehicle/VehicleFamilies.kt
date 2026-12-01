@@ -5,7 +5,7 @@ import com.bydassistantng.gemini.GeminiSchema
 
 /**
  * The registry's commands, folded into one Gemini function per family (`seat`, `window`, `dashcam`, …), so the model
- * is offered about fourteen functions instead of fifty-six. A call names the [setting] inside the family and carries
+ * is offered about eighteen functions instead of seventy-five. A call names the [setting] inside the family and carries
  * one `value`; it resolves to exactly the command it always was, so ids, car ids and the helper protocol are untouched.
  *
  * A command's family is the part of its id before the first dot and its setting is the rest (`seat.driver.heating`
@@ -37,7 +37,8 @@ private val familyHints: Map<String, String> = mapOf(
     "sunroof" to "The sunroof: its state, or a percent open.",
     "sunshade" to "The sunroof's sunshade.",
     "audio" to "The car's sound system: volume, mute, and the Devialet sound options.",
-    "trunk" to "The trunk (boot) lid.",
+    "trunk" to "The trunk (boot) lid, and how high it opens.",
+    "charging" to "The charge port: its cover and its lock.",
     "screen" to "The head unit's own screen (not the passenger screen).",
     "mirrors" to "The side mirror settings.",
     "ambient" to "The cabin's ambient light strip.",
@@ -45,7 +46,10 @@ private val familyHints: Map<String, String> = mapOf(
     "seat" to "The seats: heating, ventilation and massage, per seat.",
     "steeringWheel" to "The steering wheel.",
     "dashcam" to "The built-in dashcam.",
-    "cabin" to "The cabin lights.",
+    "cabin" to "The cabin lights, including the reading lights.",
+    "wiper" to "The wipers: the front wipers on or off, and a single wash of the front or rear window.",
+    "lights" to "The exterior lights: fog lights, automatic headlights, and the welcome lights shown when locking or unlocking.",
+    "hud" to "The head-up display.",
 )
 
 private fun VehicleParameter.valuesText(): String = when (this) {

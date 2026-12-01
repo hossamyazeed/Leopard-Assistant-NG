@@ -1834,5 +1834,445 @@
       "nativeFeatureId": 501219357,
       "nativeFeatureName": "Ac.AC_DEFROST_REAR_STATE_SET"
     }
+  },
+  {
+    "id": "charging.flap",
+    "domain": "BODYWORK",
+    "displayName": "Charge port cover (open or close)",
+    "label": "Charge port cover",
+    "labelAr": "غطاء منفذ الشحن",
+    "labelRu": "Крышка зарядного порта",
+    "labelPl": "Pokrywa portu ładowania",
+    "labelId": "Tutup port pengisian",
+    "deviceType": 1049,
+    "featureId": 850444338,
+    "featureName": "Special.SPECIAL_CHARGING_COVER_CONTROL_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "open": 1,
+        "close": 2
+      }
+    }
+  },
+  {
+    "id": "charging.portLock",
+    "domain": "BODYWORK",
+    "displayName": "Charge port lock (lock or unlock)",
+    "label": "Charge port lock",
+    "labelAr": "قفل منفذ الشحن",
+    "labelRu": "Замок зарядного порта",
+    "labelPl": "Zamek portu ładowania",
+    "labelId": "Kunci port pengisian",
+    "deviceType": 1009,
+    "featureId": 850444352,
+    "featureName": "Charging.CHARGING_DM_CHARGING_PORT_LOCK_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "lock": 1,
+        "unlock": 2
+      }
+    },
+    "stateFeatureId": 1228931082,
+    "stateFeatureName": "Charging.CHARGING_CHARGE_PORT_LOCK_REBACK"
+  },
+  {
+    "id": "trunk.height",
+    "domain": "BODYWORK",
+    "displayName": "Trunk opening height as a percent: 100 = the fully open height it was taught, 0 = the lowest",
+    "label": "Trunk opening height",
+    "labelAr": "ارتفاع فتح الصندوق",
+    "labelRu": "Высота открытия багажника",
+    "labelPl": "Wysokość otwarcia bagażnika",
+    "labelId": "Tinggi bukaan bagasi",
+    "deviceType": 1001,
+    "featureId": 1276211248,
+    "featureName": "Bodywork.BODYWORK_BACKDOOR_POSITION_OPEN_HEIGHT_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "range",
+      "min": 0,
+      "max": 100,
+      "unit": "%"
+    },
+    "stateFeatureId": 1074790456,
+    "stateFeatureName": "Bodywork.BODYWORK_BACKDOOR_POSITION_FEEDBACK",
+    "stateTolerance": 5
+  },
+  {
+    "id": "wiper.front",
+    "domain": "SETTING",
+    "displayName": "Front wipers (on or off)",
+    "label": "Front wipers",
+    "labelAr": "مساحات الزجاج الأمامي",
+    "labelRu": "Передние дворники",
+    "labelPl": "Wycieraczki przednie",
+    "labelId": "Wiper depan",
+    "deviceType": 1023,
+    "featureId": 1276178496,
+    "featureName": "Setting.SETTING_FRONT_WIPER_VOICE_CONTROL_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "on": 2
+      }
+    }
+  },
+  {
+    "id": "wiper.frontClean",
+    "domain": "SETTING",
+    "displayName": "Spray and wipe the windscreen once",
+    "label": "Windscreen wash",
+    "labelAr": "غسل الزجاج الأمامي",
+    "labelRu": "Омыватель лобового стекла",
+    "labelPl": "Spryskiwacz przedniej szyby",
+    "labelId": "Semprot wiper depan",
+    "deviceType": 1023,
+    "featureId": 1276178502,
+    "featureName": "Setting.SETTING_FRONT_WIPER_CLEAN_VOICE_CTRL_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "clean": 1
+      }
+    }
+  },
+  {
+    "id": "wiper.rearClean",
+    "domain": "SETTING",
+    "displayName": "Spray and wipe the rear window once",
+    "label": "Rear window wash",
+    "labelAr": "غسل الزجاج الخلفي",
+    "labelRu": "Омыватель заднего стекла",
+    "labelPl": "Spryskiwacz tylnej szyby",
+    "labelId": "Semprot wiper belakang",
+    "deviceType": 1023,
+    "featureId": 1276178503,
+    "featureName": "Setting.SETTING_REAR_WIPER_CLEAN_VOICE_CTRL_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "clean": 1
+      }
+    }
+  },
+  {
+    "id": "ac.extremeCool",
+    "domain": "CLIMATE",
+    "displayName": "Extreme cooling: the maximum-cooling preset (on or off)",
+    "label": "Extreme cooling",
+    "labelAr": "تبريد أقصى",
+    "labelRu": "Максимальное охлаждение",
+    "labelPl": "Maksymalne chłodzenie",
+    "labelId": "Pendinginan ekstrem",
+    "deviceType": 1000,
+    "featureId": 1324367926,
+    "featureName": "Ac.AC_EXTREME_COOL_STATUS_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 0
+      }
+    },
+    "stateFeatureId": 680526316,
+    "stateFeatureName": "Ac.AC_EXTREME_COOL_STATUS"
+  },
+  {
+    "id": "ac.extremeHeat",
+    "domain": "CLIMATE",
+    "displayName": "Extreme heating: the maximum-heating preset (on or off)",
+    "label": "Extreme heating",
+    "labelAr": "تدفئة قصوى",
+    "labelRu": "Максимальный обогрев",
+    "labelPl": "Maksymalne ogrzewanie",
+    "labelId": "Pemanasan ekstrem",
+    "deviceType": 1000,
+    "featureId": 1324367936,
+    "featureName": "Ac.AC_EXTREME_HEAT_STATUS_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 0
+      }
+    },
+    "stateFeatureId": 680526318,
+    "stateFeatureName": "Ac.AC_EXTREME_HEAT_STATUS"
+  },
+  {
+    "id": "ac.cleanAir",
+    "domain": "CLIMATE",
+    "displayName": "Automatic cabin air cleaning (on or off)",
+    "label": "Air cleaning",
+    "labelAr": "تنقية الهواء",
+    "labelRu": "Очистка воздуха",
+    "labelPl": "Oczyszczanie powietrza",
+    "labelId": "Pembersih udara",
+    "deviceType": 1000,
+    "featureId": 1337982992,
+    "featureName": "Ac.AC_AUTO_CLEAN_AIR_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 0
+      }
+    },
+    "stateFeatureId": 1301291046,
+    "stateFeatureName": "Ac.AC_AUTO_CLEAN_AIR"
+  },
+  {
+    "id": "cabin.frontReading",
+    "domain": "LIGHT",
+    "displayName": "Front reading light (on or off)",
+    "label": "Front reading light",
+    "labelAr": "ضوء القراءة الأمامي",
+    "labelRu": "Передний плафон для чтения",
+    "labelPl": "Przednia lampka do czytania",
+    "labelId": "Lampu baca depan",
+    "deviceType": 1004,
+    "featureId": 455081992,
+    "featureName": "Light.LIGHT_LF_READ_LIGHT_SWITCH_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 2
+      }
+    },
+    "stateFeatureId": 1071644682,
+    "stateFeatureName": "Light.LIGHT_LF_READ_LIGHT_SWITCH"
+  },
+  {
+    "id": "cabin.middleReading",
+    "domain": "LIGHT",
+    "displayName": "Middle row reading light (on or off)",
+    "label": "Middle reading light",
+    "labelAr": "ضوء قراءة الصف الأوسط",
+    "labelRu": "Плафон среднего ряда для чтения",
+    "labelPl": "Lampka do czytania środkowego rzędu",
+    "labelId": "Lampu baca baris tengah",
+    "deviceType": 1004,
+    "featureId": 455081996,
+    "featureName": "Light.LIGHT_LM_READ_LIGHT_SWITCH_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 2
+      }
+    },
+    "stateFeatureId": 1071644686,
+    "stateFeatureName": "Light.LIGHT_LM_READ_LIGHT_SWITCH"
+  },
+  {
+    "id": "cabin.rearReading",
+    "domain": "LIGHT",
+    "displayName": "Rear reading light (on or off)",
+    "label": "Rear reading light",
+    "labelAr": "ضوء القراءة الخلفي",
+    "labelRu": "Задний плафон для чтения",
+    "labelPl": "Tylna lampka do czytania",
+    "labelId": "Lampu baca belakang",
+    "deviceType": 1004,
+    "featureId": 455082004,
+    "featureName": "Light.LIGHT_LR_READ_LIGHT_SWITCH_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 2
+      }
+    },
+    "stateFeatureId": 1071644694,
+    "stateFeatureName": "Light.LIGHT_LR_READ_LIGHT_SWITCH"
+  },
+  {
+    "id": "lights.frontFog",
+    "domain": "LIGHT",
+    "displayName": "Front fog lights (on or off)",
+    "label": "Front fog lights",
+    "labelAr": "أضواء الضباب الأمامية",
+    "labelRu": "Передние противотуманные фары",
+    "labelPl": "Przednie światła przeciwmgielne",
+    "labelId": "Lampu kabut depan",
+    "deviceType": 1004,
+    "featureId": 871366675,
+    "featureName": "Light.LIGHT_FRONT_FOG_LIGHT_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 2
+      }
+    },
+    "stateFeatureId": 321912846,
+    "stateFeatureName": "Light.LIGHT_FRONT_FOG_LIGHT"
+  },
+  {
+    "id": "lights.rearFog",
+    "domain": "LIGHT",
+    "displayName": "Rear fog light (on or off)",
+    "label": "Rear fog light",
+    "labelAr": "ضوء الضباب الخلفي",
+    "labelRu": "Задний противотуманный фонарь",
+    "labelPl": "Tylne światło przeciwmgielne",
+    "labelId": "Lampu kabut belakang",
+    "deviceType": 1004,
+    "featureId": 871366667,
+    "featureName": "Light.LIGHT_REAR_FOG_LIGHT_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 2
+      }
+    },
+    "stateFeatureId": 321912847,
+    "stateFeatureName": "Light.LIGHT_REAR_FOG_LIGHT"
+  },
+  {
+    "id": "lights.auto",
+    "domain": "LIGHT",
+    "displayName": "Automatic headlights (on or off)",
+    "label": "Automatic headlights",
+    "labelAr": "الإضاءة التلقائية",
+    "labelRu": "Автоматические фары",
+    "labelPl": "Światła automatyczne",
+    "labelId": "Lampu otomatis",
+    "deviceType": 1004,
+    "featureId": 850448400,
+    "featureName": "Light.LIGHT_AUTOMATIC_LIGHT_MODE_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 2
+      }
+    },
+    "stateFeatureId": 1003487686,
+    "stateFeatureName": "Light.LIGHT_AUTOMATIC_LIGHT_MODE"
+  },
+  {
+    "id": "lights.lockWelcome",
+    "domain": "LIGHT",
+    "displayName": "Welcome lights shown when locking the car (on or off)",
+    "label": "Lock welcome lights",
+    "labelAr": "إضاءة الترحيب عند القفل",
+    "labelRu": "Приветственный свет при запирании",
+    "labelPl": "Światła powitalne przy zamykaniu",
+    "labelId": "Lampu sambutan saat mengunci",
+    "deviceType": 1004,
+    "featureId": 1324634172,
+    "featureName": "Light.LIGHTS_LOCK_WELCOME_SWITCH_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 2
+      }
+    },
+    "stateFeatureId": 984612928,
+    "stateFeatureName": "Light.LIGHTS_LOCK_WELCOME_SWITCH"
+  },
+  {
+    "id": "lights.unlockWelcome",
+    "domain": "LIGHT",
+    "displayName": "Welcome lights shown when unlocking the car (on or off)",
+    "label": "Unlock welcome lights",
+    "labelAr": "إضاءة الترحيب عند الفتح",
+    "labelRu": "Приветственный свет при отпирании",
+    "labelPl": "Światła powitalne przy otwieraniu",
+    "labelId": "Lampu sambutan saat membuka",
+    "deviceType": 1004,
+    "featureId": 1324634170,
+    "featureName": "Light.LIGHTS_UNLOCK_WELCOME_SWITCH_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "on": 1,
+        "off": 2
+      }
+    },
+    "stateFeatureId": 984612926,
+    "stateFeatureName": "Light.LIGHTS_UNLOCK_WELCOME_SWITCH"
+  },
+  {
+    "id": "hud",
+    "domain": "SETTING",
+    "displayName": "Head-up display (on or off)",
+    "label": "Head-up display",
+    "labelAr": "الشاشة العلوية HUD",
+    "labelRu": "Проекционный дисплей",
+    "labelPl": "Wyświetlacz projekcyjny",
+    "labelId": "Head-up display",
+    "deviceType": 1023,
+    "featureId": 1276174371,
+    "featureName": "Setting.SET_HUD_SWITCH_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "off": 1,
+        "on": 2
+      }
+    },
+    "stateFeatureId": 951058460,
+    "stateFeatureName": "Setting.SET_HUD_SWITCH_STATUS_FEEDBACK"
   }
 ]

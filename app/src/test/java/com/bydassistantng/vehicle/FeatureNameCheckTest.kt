@@ -36,7 +36,10 @@ class FeatureNameCheckTest {
 
     @Test
     fun theNameOfADeviceGroupIsTheGroupOfTheDeviceTheCommandUses() {
-        val group = mapOf(1000 to "Ac", 1001 to "Bodywork", 1002 to "Audio", 1004 to "Light", 1023 to "Setting")
+        val group = mapOf(
+            1000 to "Ac", 1001 to "Bodywork", 1002 to "Audio", 1004 to "Light", 1023 to "Setting",
+            1009 to "Charging", 1049 to "Special",
+        )
         for (command in base.known.filter { it.deviceType != null }) {
             for (reference in FeatureNameCheck.referencesOf(command)) {
                 assertEquals("${command.id} ${reference.name}", group.getValue(command.deviceType!!), reference.name.substringBefore('.'))
