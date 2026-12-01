@@ -36,6 +36,31 @@ reads and writes:
 Also seen as the `device_type` of events in the system log: Power 1005, Instrument 1007, Pm2p5 1008,
 Statistic 1014, Safety (seat belt) 1042, Special 1049.
 
+The car's framework names one device class per type, and the third-party iBYD app carries the whole table
+(`android.hardware.bydauto.<name>.BYDAuto<Name>Device`), which is where the Charging device type now used by the
+charge-port commands comes from:
+
+| Type | Device | Type | Device | Type | Device |
+| --- | --- | --- | --- | --- | --- |
+| 1000 | Ac | 1016 | Tyre | 1032 | Ota |
+| 1001 | Bodywork | 1017 | Location | 1033 | Dtc (vendor) |
+| 1002 | Audio | 1019 | Auxiliary | 1034 | Yun |
+| 1004 | Light | 1020 | Motor | 1036 | Qcfs |
+| 1005 | Power | 1021 | Radio | 1037 | Signal |
+| 1006 | Energy | 1022 | Test | 1038 | ADAS |
+| 1007 | Instrument | 1023 | Setting | 1039 | GB |
+| 1008 | Pm2p5 | 1024 | Time | 1040 | Rescue |
+| 1009 | Charging | 1025 | Radar | 1041 | DoorLock |
+| 1010 | Security | 1026 | Reminder | 1042 | SafetyBelt |
+| 1011 | Gearbox | 1027 | Version | 1043 | Sensor |
+| 1012 | Engine | 1028 | FuncNotice | 1045 | Dtc |
+| 1013 | Speed | 1029 | Phone | 1046 | Wiper |
+| 1014 | Statistic | 1030 | CpuTemperature | 1047 | RearViewMirror |
+| 1015 | Collision | 1031 | Panorama | 1048 | VehicleData |
+| | | | | 1049 | Special |
+
+and also 1061 BigData and 1062 RSEDevice.
+
 ## The two generic calls
 
 Both are declared on `AbsBYDAutoDevice`:
