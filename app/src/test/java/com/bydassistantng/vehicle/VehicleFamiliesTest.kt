@@ -60,7 +60,7 @@ class VehicleFamiliesTest {
 
     @Test
     fun aFamilyWithOneSettingNeedsNone() {
-        for (name in listOf("trunk", "sunshade", "screen", "steeringWheel", "cabin")) {
+        for (name in listOf("trunk", "screen", "steeringWheel", "cabin")) {
             val declaration = VehicleCommandRegistry.functionDeclarations().first { it.name == name }
             assertEquals("$name has only a value", setOf("value"), declaration.parameters?.properties?.keys)
             assertEquals(listOf("value"), declaration.parameters?.required)
@@ -78,6 +78,7 @@ class VehicleFamiliesTest {
         assertEquals("cool.temperature", command("fridge.cool.temperature").setting)
     }
 
+    // sunshade left the one-setting list on the Leopard 5 fork: it now carries a word-mapped state beside the percent.
     private fun command(id: String) = checkNotNull(VehicleCommandRegistry.byId(id))
 
     @Test
@@ -116,7 +117,7 @@ class VehicleFamiliesTest {
     @Test
     fun aFamilyWithOneSettingResolvesWithoutTheLinkToo() {
         // Not offered then, but a call that arrives anyway reaches the dispatcher's gate (which stubs it), not an error.
-        for (name in listOf("trunk", "sunshade", "screen", "steeringWheel", "cabin")) {
+        for (name in listOf("trunk", "screen", "steeringWheel", "cabin")) {
             assertEquals(name, found(name, null, carLink = false).family)
         }
     }

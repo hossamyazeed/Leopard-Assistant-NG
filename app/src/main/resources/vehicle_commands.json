@@ -302,8 +302,8 @@
     "labelPl": "Szyberdach",
     "labelId": "Sunroof",
     "deviceType": 1001,
-    "featureId": 1125122056,
-    "featureName": "Bodywork.BODYWORK_MOON_ROOF_CTL_SET",
+    "featureId": 1330642976,
+    "featureName": "Bodywork.BODYWORK_MOON_ROOF_OPEN_PERCENT_SET",
     "invocation": {
       "type": "genericFeatureSet"
     },
@@ -311,15 +311,14 @@
       "type": "fixedEnum",
       "options": {
         "close": 0,
-        "open": 252,
-        "breath": 253
+        "open": 100
       }
     }
   },
   {
     "id": "sunroof.openPercent",
     "domain": "BODYWORK",
-    "displayName": "Sunroof open percent",
+    "displayName": "Sunroof open percent (0 = closed, 100 = fully open)",
     "label": "Sunroof position",
     "labelAr": "وضع فتحة السقف",
     "labelRu": "Положение люка",
@@ -339,9 +338,32 @@
     }
   },
   {
+    "id": "sunshade",
+    "domain": "BODYWORK",
+    "displayName": "Sunshade (open = 100, closed = 0)",
+    "label": "Sunshade",
+    "labelAr": "الستارة",
+    "labelRu": "Солнцезащитная шторка",
+    "labelPl": "Roleta dachowa",
+    "labelId": "Tirai surya",
+    "deviceType": 1001,
+    "featureId": 1330642984,
+    "featureName": "Bodywork.BODYWORK_SUNSHADE_PANEL_PERCENT_SET",
+    "invocation": {
+      "type": "genericFeatureSet"
+    },
+    "parameter": {
+      "type": "fixedEnum",
+      "options": {
+        "close": 0,
+        "open": 100
+      }
+    }
+  },
+  {
     "id": "sunshade.percent",
     "domain": "BODYWORK",
-    "displayName": "Sunshade",
+    "displayName": "Sunshade open percent (0 = closed, 100 = open)",
     "label": "Sunshade",
     "labelAr": "الستارة الشمسية",
     "labelRu": "Солнцезащитная шторка",

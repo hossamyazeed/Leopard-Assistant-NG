@@ -280,9 +280,16 @@ class VehicleCommandResolutionTest {
         val sends = everything.known
             .filter { it.invocation == VehicleInvocation.GenericFeatureSet }
             .groupBy { Triple(it.deviceType, it.featureId, it.overrides.map { o -> o.featureId }) }
-        // Fridge cooling and heating share one temperature control by design; nothing else may.
+        // Fridge cooling and heating share one temperature control by design. So do the sunroof's and the sunshade's
+        // word-mapped and percent commands: this car refuses the sunroof's open/close enum, so both names address the
+        // percent control. Nothing else may share.
         val shared = sends.filterValues { it.size > 1 }.values.map { group -> group.map { it.id }.toSet() }
-        assertTrue("$shared", shared.all { it == setOf("fridge.cool.temperature", "fridge.heat.temperature") })
+        val allowed = setOf(
+            setOf("fridge.cool.temperature", "fridge.heat.temperature"),
+            setOf("sunroof", "sunroof.openPercent"),
+            setOf("sunshade", "sunshade.percent"),
+        )
+        assertTrue("$shared", shared.all { it in allowed })
     }
 
     @Test

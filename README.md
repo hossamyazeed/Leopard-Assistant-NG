@@ -5,8 +5,9 @@
 > **This fork** — [hossamyazeed/Leopard-Assistant-NG](https://github.com/hossamyazeed/Leopard-Assistant-NG) —
 > follows [3freet/BYD-Assistant-NG](https://github.com/3freet/BYD-Assistant-NG) and is maintained for the **BYD
 > Leopard 5** (DiLink 5.1). The app stays the one upstream wrote; this fork carries Leopard-5 vehicle work and its
-> own release line (1.4.0). Builds here are signed with this fork's key, so uninstall the upstream app before
-> installing one (and the reverse when going back).
+> own release line (1.4.0). What it changes so far: the `sunroof` control points at the percentage feature the car
+> accepts (the open/close enum is refused by this car), and `sunshade` understands `close`/`open`. Builds here are
+> signed with this fork's key, so uninstall the upstream app before installing one (and the reverse when going back).
 
 A hands-free voice assistant for **BYD DiLink head units**, built on Google's **Gemini Live** API. Press the
 microphone button on the steering wheel, talk naturally in Arabic, Russian, Polish or English, and it can answer, navigate,

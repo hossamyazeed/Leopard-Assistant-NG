@@ -28,8 +28,9 @@ starts and uses the car's number; a command whose control the car does not name 
 | `window.passenger` — Passenger window | `window` · `passenger` | Bodywork device (1001), control id 1125122107 (`Bodywork.BODYWORK_RF_WINDOW_CTRL_SET`) | `open`=1, `close`=2, `stop`=3, `half`=4, `breath`=5 | — | Accepted by the HAL; no read-back, so not independently verified. |
 | `window.rearLeft` — Rear-left window | `window` · `rearLeft` | Bodywork device (1001), control id 1125122112 (`Bodywork.BODYWORK_LR_WINDOW_CTRL_SET`) | `open`=1, `close`=2, `stop`=3, `half`=4, `breath`=5 | — | Accepted by the HAL; no read-back, so not independently verified. |
 | `window.rearRight` — Rear-right window | `window` · `rearRight` | Bodywork device (1001), control id 1125122115 (`Bodywork.BODYWORK_RR_WINDOW_CTRL_SET`) | `open`=1, `close`=2, `stop`=3, `half`=4, `breath`=5 | — | Accepted by the HAL; no read-back, so not independently verified. |
-| `sunroof` — Sunroof | `sunroof` · `state` | Bodywork device (1001), control id 1125122056 (`Bodywork.BODYWORK_MOON_ROOF_CTL_SET`) | `close`=0, `open`=252, `breath`=253 | — | Accepted by the HAL; no read-back, so not independently verified. |
+| `sunroof` — Sunroof | `sunroof` · `state` | Bodywork device (1001), control id 1330642976 (`Bodywork.BODYWORK_MOON_ROOF_OPEN_PERCENT_SET`) | `close`=0, `open`=100 | — | Accepted by the HAL; no read-back, so not independently verified. |
 | `sunroof.openPercent` — Sunroof position | `sunroof` · `openPercent` | Bodywork device (1001), control id 1330642976 (`Bodywork.BODYWORK_MOON_ROOF_OPEN_PERCENT_SET`) | 0…100 % | — | Accepted by the HAL; no read-back, so not independently verified. |
+| `sunshade` — Sunshade | `sunshade` · `state` | Bodywork device (1001), control id 1330642984 (`Bodywork.BODYWORK_SUNSHADE_PANEL_PERCENT_SET`) | `close`=0, `open`=100 | — | Accepted by the HAL; no read-back, so not independently verified. |
 | `sunshade.percent` — Sunshade | `sunshade` · `percent` | Bodywork device (1001), control id 1330642984 (`Bodywork.BODYWORK_SUNSHADE_PANEL_PERCENT_SET`) | 0…100 % | — | Accepted by the HAL; no read-back, so not independently verified. |
 | `audio.volume` — Volume | `audio` · `volume` | Android audio stream 3 (`AudioManager.setStreamVolume`) | 0…39 | the stream volume, read back | The car's volume is Android's media stream (0–39 here); the older `AUDIO_VOLUME_SET` feature was accepted and ignored. Confirmed by reading the stream back. A plain Android call: runs inside the app, with no ADB link and whatever the vehicle-control switch says. |
 | `audio.mediaMute` — Media sound | `audio` · `mediaMute` | Audio device (1002), control id 470810680 (`Audio.AUDIO_MEDIA_SOUND_MUTE_SET_SET`) | `unmute`=1, `mute`=2 | state id 1339031597 (`Audio.AUDIO_MEDIA_SOUND_MUTE_STATE`) | Mutes media only (1 = normal, 2 = muted). The all-sound mute (`AUDIO_MUTE_STATUS_SET`) also works but would silence the assistant. |
@@ -87,5 +88,5 @@ same control straight to the car's service ([hal-and-permissions.md](hal-and-per
 confirmed by reading the state back as well. That route has been run in a simulator only; see
 [ac-service.md](ac-service.md#a-car-without-the-service).
 
-56 commands. Domains that affect driving (engine, gearbox, motor, driver assistance, radar, security, power)
+57 commands. Domains that affect driving (engine, gearbox, motor, driver assistance, radar, security, power)
 are deliberately absent: the registry refuses to load an entry in one of them. See [safety](../../README.md#safety).
